@@ -3182,7 +3182,7 @@ body {
 .ad-project-head { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--text-secondary); }
 .ad-project-head span:last-child { font-family: var(--font-mono); color: var(--text-muted); }
 .ad-table-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
-.ad-table-wrap { overflow-x: auto; }
+.ad-table-wrap { display: block; width: 100%; overflow-x: auto; flex-shrink: 0; }
 .ad-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
 .ad-table th {
   text-align: left; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;

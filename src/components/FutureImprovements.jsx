@@ -207,7 +207,7 @@ export function FutureItemForm({
 }
 
 /* ---------- Status actions (shared by rows, cards and the detail window) ---------- */
-export function FutureItemActions({ item, featureId, compact = false, onAfter }) {
+export function FutureItemActions({ item, featureId, compact = false, onEdit, onAfter }) {
   const { updateFutureItem, startFutureItem, deleteFutureItem } = useApp();
   const fid = featureId || item.featureId;
   const stop = (fn) => (e) => {
@@ -216,18 +216,29 @@ export function FutureItemActions({ item, featureId, compact = false, onAfter })
   };
 
   return (
-    <div className="fi-actions">
-      {item.status === 'waiting' && (
-        <button
-          type="button"
-          className="fi-action primary"
-          onClick={stop(() => updateFutureItem(fid, item.id, { status: 'ready' }))}
-          title={item.blockedBy ? `${item.blockedBy} is available now` : 'Ready to implement'}
-        >
-          <Rocket size={12} />
-          <span>Mark Ready</span>
-        </button>
-      )}
+    <div className="fi-actions" onClick={(e) => e.stopPropagation()}>
+      <select
+        className="form-select fi-status-select"
+        value={item.status}
+        onChange={(e) => {
+          e.stopPropagation();
+          updateFutureItem(fid, item.id, { status: e.target.value });
+        }}
+        title="Change status"
+        style={{
+          fontSize: '0.72rem',
+          padding: '2px 6px',
+          height: '26px',
+          width: 'auto',
+          minWidth: '96px'
+        }}
+      >
+        {Object.entries(FUTURE_STATUSES).map(([key, st]) => (
+          <option key={key} value={key}>
+            {st.label}
+          </option>
+        ))}
+      </select>
       {item.status === 'ready' && (
         <button
           type="button"
@@ -241,18 +252,18 @@ export function FutureItemActions({ item, featureId, compact = false, onAfter })
           title="Reopens the feature in development; it goes through QA again"
         >
           <Play size={12} />
-          <span>Implement</span>
+          {!compact && <span>Implement</span>}
         </button>
       )}
-      {item.status !== 'done' && (
+      {onEdit && (
         <button
           type="button"
           className="fi-action"
-          onClick={stop(() => updateFutureItem(fid, item.id, { status: 'done' }))}
-          title="Mark done"
+          onClick={stop(() => onEdit(item))}
+          title="Edit improvement"
         >
-          <CheckCircle2 size={13} />
-          {!compact && <span>Done</span>}
+          <Edit2 size={12} />
+          {!compact && <span>Edit</span>}
         </button>
       )}
       <button
@@ -322,9 +333,13 @@ function FutureItemRow({ item, featureId, onOpen }) {
 }
 
 /* ---------- Detail window (read everything, edit, act) ---------- */
-export function FutureItemDetailModal({ item, onClose }) {
+export function FutureItemDetailModal({ item, onClose, initialEdit = false }) {
   const { updateFutureItem, openFeature, team = [] } = useApp();
-  const [editing, setEditing] = useState(false);
+  const [editing, setEditing] = useState(initialEdit);
+
+  useEffect(() => {
+    setEditing(initialEdit);
+  }, [item?.id, initialEdit]);
 
   useEffect(() => {
     const onKey = (e) => e.key === 'Escape' && onClose();

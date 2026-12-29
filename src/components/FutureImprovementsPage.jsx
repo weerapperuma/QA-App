@@ -25,7 +25,7 @@ const timeAgo = (iso) => {
   return d < 30 ? `${d}d ago` : new Date(iso).toLocaleDateString();
 };
 
-function ImprovementCard({ item, onOpen }) {
+function ImprovementCard({ item, onOpen, onEdit }) {
   const t = FUTURE_TYPES[item.type] || FUTURE_TYPES.suggestion;
   const Icon = t.icon;
   const reminder = getReminderState(item);
@@ -64,7 +64,7 @@ function ImprovementCard({ item, onOpen }) {
           {item.createdByName ? `${item.createdByName} · ` : ''}
           {timeAgo(item.createdAt)}
         </span>
-        <FutureItemActions item={item} compact />
+        <FutureItemActions item={item} compact onEdit={onEdit} />
       </div>
     </article>
   );
@@ -82,6 +82,7 @@ export default function FutureImprovementsPage() {
   const [sortBy, setSortBy] = useState('smart'); // smart | newest | oldest | remind
   const [showAdd, setShowAdd] = useState(false);
   const [openId, setOpenId] = useState(null);
+  const [openInEdit, setOpenInEdit] = useState(false);
 
   const modules = useMemo(
     () =>
@@ -317,7 +318,18 @@ export default function FutureImprovementsPage() {
       ) : (
         <div className="imp-grid">
           {visible.map((item) => (
-            <ImprovementCard key={`${item.featureId}-${item.id}`} item={item} onOpen={(it) => setOpenId(`${it.featureId}-${it.id}`)} />
+            <ImprovementCard
+              key={`${item.featureId}-${item.id}`}
+              item={item}
+              onOpen={(it) => {
+                setOpenInEdit(false);
+                setOpenId(`${it.featureId}-${it.id}`);
+              }}
+              onEdit={(it) => {
+                setOpenInEdit(true);
+                setOpenId(`${it.featureId}-${it.id}`);
+              }}
+            />
           ))}
         </div>
       )}
@@ -352,7 +364,16 @@ export default function FutureImprovementsPage() {
       )}
 
       {/* Detail */}
-      {openItem && <FutureItemDetailModal item={openItem} onClose={() => setOpenId(null)} />}
+      {openItem && (
+        <FutureItemDetailModal
+          item={openItem}
+          initialEdit={openInEdit}
+          onClose={() => {
+            setOpenId(null);
+            setOpenInEdit(false);
+          }}
+        />
+      )}
 
     </div>
   );
