@@ -195,29 +195,29 @@ export default function AdminActivityPage() {
       </div>
 
       {/* Summary */}
-      <div className="ad-stats">
-        <div className="ad-stat">
+      <div className="act-stats">
+        <div className="act-stat">
           <Users size={16} />
           <div>
             <strong>{stats.total}</strong>
             <span>Users</span>
           </div>
         </div>
-        <div className="ad-stat online">
+        <div className="act-stat online">
           <Wifi size={16} />
           <div>
             <strong>{stats.online}</strong>
             <span>Online now</span>
           </div>
         </div>
-        <div className="ad-stat">
+        <div className="act-stat">
           <LogIn size={16} />
           <div>
             <strong>{stats.today}</strong>
             <span>Active today</span>
           </div>
         </div>
-        <div className="ad-stat off">
+        <div className="act-stat off">
           <UserX size={16} />
           <div>
             <strong>{stats.deactivated}</strong>
@@ -231,8 +231,8 @@ export default function AdminActivityPage() {
         <div className="pf-card-title">
           <Activity size={15} /> Site progress
         </div>
-        <div className="ad-site">
-          <div className="ad-site-numbers">
+        <div className="act-site">
+          <div className="act-site-numbers">
             <span>
               <strong>{site.verified}</strong>/{site.total} features verified
             </span>
@@ -246,10 +246,10 @@ export default function AdminActivityPage() {
               <strong>{site.openBugs}</strong> open defects
             </span>
           </div>
-          <div className="ad-projects">
+          <div className="act-projects">
             {site.perProject.map((p) => (
-              <div key={p.id} className="ad-project">
-                <div className="ad-project-head">
+              <div key={p.id} className="act-project">
+                <div className="act-project-head">
                   <span>{p.name}</span>
                   <span>
                     {p.verified}/{p.total} · {p.pct}%
@@ -266,7 +266,7 @@ export default function AdminActivityPage() {
 
       {/* Team table */}
       <div className="pf-card">
-        <div className="ad-table-head">
+        <div className="act-table-head">
           <div className="pf-card-title">
             <Users size={15} /> Team activity
           </div>
@@ -290,8 +290,8 @@ export default function AdminActivityPage() {
           </div>
         </div>
 
-        <div className="ad-table-wrap">
-          <table className="ad-table">
+        <div className="act-table-wrap">
+          <table className="act-table">
             <thead>
               <tr>
                 <th>User</th>
@@ -315,7 +315,7 @@ export default function AdminActivityPage() {
                 return (
                   <tr key={u.id} className={deactivated ? 'is-deactivated' : ''}>
                     <td>
-                      <div className="ad-user">
+                      <div className="act-user">
                         <span className="user-avatar-small" style={{ background: u.color, width: '28px', height: '28px', fontSize: '0.7rem' }}>
                           {u.initials}
                         </span>
@@ -337,16 +337,16 @@ export default function AdminActivityPage() {
                     </td>
                     <td>
                       {deactivated ? (
-                        <span className="ad-status off" title={`Deactivated ${formatDateTime(u.deactivatedAt)}`}>
+                        <span className="act-status off" title={`Deactivated ${formatDateTime(u.deactivatedAt)}`}>
                           Deactivated
                         </span>
                       ) : online ? (
-                        <span className="ad-status online">
-                          <span className="ad-dot" />
+                        <span className="act-status online">
+                          <span className="act-dot" />
                           Online
                         </span>
                       ) : (
-                        <span className="ad-status">Offline</span>
+                        <span className="act-status">Offline</span>
                       )}
                     </td>
                     <td title={formatDateTime(u.lastLoginAt)}>
@@ -355,13 +355,13 @@ export default function AdminActivityPage() {
                     </td>
                     <td title={formatDateTime(u.lastActiveAt)}>{timeAgo(u.lastActiveAt)}</td>
                     <td>
-                      <span className="ad-duration">
+                      <span className="act-duration">
                         <Clock size={11} />
                         {formatDuration(u.totalActiveMs)}
                       </span>
                     </td>
                     <td>
-                      <div className="ad-progress">
+                      <div className="act-progress">
                         {isDev && (
                           <span title="Features (as developer): verified / assigned">
                             Dev features <strong>{p.featDevDone || 0}/{p.featDev || 0}</strong>
@@ -392,7 +392,7 @@ export default function AdminActivityPage() {
                     </td>
                     <td>
                       {!isMe && (
-                        <div className="ad-actions">
+                        <div className="act-actions">
                           <button
                             type="button"
                             className={`fi-action ${deactivated ? 'primary' : ''}`}
@@ -427,20 +427,20 @@ export default function AdminActivityPage() {
         {recentSessions.length === 0 ? (
           <div className="fi-empty">No visits recorded yet. Activity is tracked from the next sign-in or app open.</div>
         ) : (
-          <div className="ad-sessions">
+          <div className="act-sessions">
             {recentSessions.map((s) => {
               const open = !s.endedAt && now - ms(s.lastSeenAt) < ONLINE_WINDOW_MS;
               return (
-                <div key={`${s.user.id}-${s.id}`} className="ad-session">
+                <div key={`${s.user.id}-${s.id}`} className="act-session">
                   <span className="user-avatar-small" style={{ background: s.user.color, width: '22px', height: '22px', fontSize: '0.6rem' }}>
                     {s.user.initials}
                   </span>
-                  <span className="ad-session-name">{s.user.name}</span>
+                  <span className="act-session-name">{s.user.name}</span>
                   <span className="um-sub">{formatDateTime(s.start)}</span>
-                  <span className="ad-session-dur">
+                  <span className="act-session-dur">
                     {open ? (
-                      <span className="ad-status online">
-                        <span className="ad-dot" />
+                      <span className="act-status online">
+                        <span className="act-dot" />
                         Active now
                       </span>
                     ) : (
